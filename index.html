@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TERAS — Tertib Registrasi Administrasi Surat | Puskesmas Tersono</title>
+  <link rel="icon" href="https://batangkab.go.id/assets/images/logo/logo-kab-batang-square-transparent.png">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #0F2942;
+    }
+    iframe {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+  <iframe id="terasAppFrame" title="TERAS Puskesmas Tersono" allow="clipboard-write"></iframe>
+
+  <script>
+    const APPS_SCRIPT_EXEC_URL = "https://script.google.com/macros/s/AKfycbwqAcd1gumVEAmyiSp-APYkk1uKilldNIgfAlORg4wxz1-bf4zdaCNMLu2pgXV7GFgj/exec";
+
+    // Teruskan seluruh parameter URL (seperti ?page=verify&id=TOKEN) ke Google Apps Script
+    const currentSearch = window.location.search || "";
+    document.getElementById("terasAppFrame").src = APPS_SCRIPT_EXEC_URL + currentSearch;
+  </script>
+</body>
+</html>
