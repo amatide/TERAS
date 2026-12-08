@@ -1,0 +1,17 @@
+{
+  "name": "TERAS | Tertib Registrasi Administrasi Surat",
+  "short_name": "TERAS Tersono",
+  "description": "Sistem Penomoran Surat Keluar & Verifikasi QR Code UPTD Puskesmas Tersono, Kabupaten Batang.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0F2942",
+  "theme_color": "#0F2942",
+  "icons": [
+    {
+      "src": "https://batangkab.go.id/assets/images/logo/logo-kab-batang-square-transparent.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
