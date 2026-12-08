@@ -3,9 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0F2942">
   <title>TERAS — Tertib Registrasi Administrasi Surat | Puskesmas Tersono</title>
   <link rel="icon" href="https://batangkab.go.id/assets/images/logo/logo-kab-batang-square-transparent.png">
+  <link rel="manifest" href="manifest.json">
   <style>
+    * { box-sizing: border-box; }
     html, body {
       margin: 0;
       padding: 0;
@@ -13,6 +16,7 @@
       height: 100%;
       overflow: hidden;
       background-color: #0F2942;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
     iframe {
       position: fixed;
@@ -20,18 +24,112 @@
       width: 100%;
       height: 100%;
       border: none;
+      z-index: 1;
+    }
+    #terasBootOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #0B1628 0%, #0F2942 100%);
+      color: #F8FAFC;
+      text-align: center;
+      padding: 1.5rem;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+    #terasBootOverlay.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .boot-logo {
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+      margin-bottom: 1rem;
+    }
+    .boot-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      margin: 0;
+    }
+    .boot-sub {
+      font-size: 0.85rem;
+      color: #94A3B8;
+      margin: 0.35rem 0 1.25rem;
+    }
+    .boot-spinner {
+      width: 32px;
+      height: 32px;
+      border: 3px solid rgba(45, 212, 191, 0.25);
+      border-top-color: #2DD4BF;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    .boot-fallback {
+      margin-top: 1.25rem;
+      font-size: 0.8rem;
+      color: #CBD5E1;
+      display: none;
+    }
+    .boot-fallback a {
+      color: #2DD4BF;
+      font-weight: 600;
+      text-decoration: underline;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
     }
   </style>
 </head>
 <body>
+  <div id="terasBootOverlay">
+    <img
+      src="https://batangkab.go.id/assets/images/logo/logo-kab-batang-square-transparent.png"
+      alt="Logo Kabupaten Batang"
+      class="boot-logo"
+    >
+    <h1 class="boot-title">TERAS — Puskesmas Tersono</h1>
+    <p class="boot-sub">Menghubungkan ke server registrasi surat...</p>
+    <div class="boot-spinner"></div>
+    <p class="boot-fallback" id="bootFallbackLink">
+      Koneksi terasa lambat? <a id="directScriptAnchor" href="#">Buka aplikasi secara langsung</a>
+    </p>
+  </div>
+
   <iframe id="terasAppFrame" title="TERAS Puskesmas Tersono" allow="clipboard-write"></iframe>
 
   <script>
     const APPS_SCRIPT_EXEC_URL = "https://script.google.com/macros/s/AKfycbwqAcd1gumVEAmyiSp-APYkk1uKilldNIgfAlORg4wxz1-bf4zdaCNMLu2pgXV7GFgj/exec";
 
-    // Teruskan seluruh parameter URL (seperti ?page=verify&id=TOKEN) ke Google Apps Script
     const currentSearch = window.location.search || "";
-    document.getElementById("terasAppFrame").src = APPS_SCRIPT_EXEC_URL + currentSearch;
+    const targetUrl = APPS_SCRIPT_EXEC_URL + currentSearch;
+
+    const frame = document.getElementById("terasAppFrame");
+    const overlay = document.getElementById("terasBootOverlay");
+    const fallbackEl = document.getElementById("bootFallbackLink");
+    const directAnchor = document.getElementById("directScriptAnchor");
+
+    directAnchor.href = targetUrl;
+
+    const hideOverlay = () => overlay.classList.add("is-hidden");
+    frame.addEventListener("load", hideOverlay);
+
+    // Tampilkan tautan cadangan jika server membutuhkan waktu lebih dari 5 detik
+    setTimeout(() => {
+      if (!overlay.classList.contains("is-hidden")) {
+        fallbackEl.style.display = "block";
+      }
+    }, 5000);
+
+    // Pastikan overlay tertutup otomatis maksimal 9 detik
+    setTimeout(hideOverlay, 9000);
+
+    frame.src = targetUrl;
   </script>
 </body>
 </html>
