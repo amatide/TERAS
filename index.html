@@ -169,6 +169,27 @@
     // Pastikan overlay tertutup otomatis maksimal 9 detik
     setTimeout(hideOverlay, 9000);
 
+    const PATHS = {
+      "public": "/beranda",
+      "login": "/login",
+      "input-letter": "/input",
+      "letters": "/monitoring",
+      "reports": "/laporan",
+      "verify": "/verifikasi",
+      "admin-dashboard": "/dashboard",
+      "staff-dashboard": "/dashboard",
+      "guide": "/panduan",
+      "profile": "/profil"
+    };
+    window.addEventListener("message", (event) => {
+      if (!/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(event.origin)) return;
+      const route = event.data && event.data.terasRoute;
+      const path = PATHS[route];
+      if (path && window.location.pathname !== path) {
+        window.history.replaceState(null, "", path);
+      }
+    });
+
     frame.src = targetUrl;
   </script>
 </body>
