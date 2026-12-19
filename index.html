@@ -145,7 +145,7 @@
     };
     const routeName = ROUTES[window.location.pathname.replace(/\/+$/, "") || "/"];
     const params = new URLSearchParams(window.location.search || "");
-    if (routeName && !params.has("route")) params.set("route", routeName);
+    if (routeName && !params.has("page")) params.set("page", routeName);
     const qs = params.toString();
     const targetUrl = APPS_SCRIPT_EXEC_URL + (qs ? "?" + qs : "");
 
