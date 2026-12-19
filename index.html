@@ -131,8 +131,23 @@
   <script>
     const APPS_SCRIPT_EXEC_URL = "https://script.google.com/macros/s/AKfycbwqAcd1gumVEAmyiSp-APYkk1uKilldNIgfAlORg4wxz1-bf4zdaCNMLu2pgXV7GFgj/exec";
 
-    const currentSearch = window.location.search || "";
-    const targetUrl = APPS_SCRIPT_EXEC_URL + currentSearch;
+    const ROUTES = {
+      "/beranda": "beranda",
+      "/input": "input",
+      "/monitoring": "monitoring",
+      "/surat": "monitoring",
+      "/laporan": "laporan",
+      "/verifikasi": "verifikasi",
+      "/login": "login",
+      "/dashboard": "dashboard",
+      "/panduan": "panduan",
+      "/profil": "profil"
+    };
+    const routeName = ROUTES[window.location.pathname.replace(/\/+$/, "") || "/"];
+    const params = new URLSearchParams(window.location.search || "");
+    if (routeName && !params.has("route")) params.set("route", routeName);
+    const qs = params.toString();
+    const targetUrl = APPS_SCRIPT_EXEC_URL + (qs ? "?" + qs : "");
 
     const frame = document.getElementById("terasAppFrame");
     const overlay = document.getElementById("terasBootOverlay");
