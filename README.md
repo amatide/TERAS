@@ -35,7 +35,7 @@ Repositori ini adalah **antarmuka gerbang publik (*full-screen web wrapper*)** b
 | `/panduan` | Panduan penggunaan |
 | `/profil` | Profil & password |
 
-Route menentukan **halaman awal** saat alamat dibuka. Halaman yang membutuhkan login akan diarahkan ke login terlebih dahulu, lalu setelah berhasil masuk pengguna dilanjutkan ke halaman tujuan. Perpindahan menu di dalam aplikasi tidak mengubah alamat di browser.
+Route menentukan **halaman awal** saat alamat dibuka. Halaman yang membutuhkan login akan diarahkan ke login terlebih dahulu, lalu setelah berhasil masuk pengguna dilanjutkan ke halaman tujuan. Alamat browser ikut berubah saat berpindah menu di dalam aplikasi (mis. klik Input Surat menjadi `/input`, klik Login menjadi `/login`).
 
 ---
 
